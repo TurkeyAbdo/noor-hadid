@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { useLang } from '../../context/LanguageContext';
 import { useInView } from '../../hooks/useInView';
 import RevealText from '../UI/RevealText';
+import BlogModal from '../UI/BlogModal';
 import './Blog.css';
 
 const blogImages = [
@@ -13,6 +15,7 @@ export default function Blog() {
   const { t, isTransitioning } = useLang();
   const [ref, inView] = useInView({ threshold: 0.05 });
   const items = t('blog.items');
+  const [selectedIndex, setSelectedIndex] = useState(null);
 
   return (
     <section className="blog section" id="blog" ref={ref}>
@@ -34,6 +37,7 @@ export default function Blog() {
               className={`blog-card reveal ${inView ? 'visible' : ''}`}
               style={{ transitionDelay: `${0.2 + i * 0.12}s` }}
               data-cursor="pointer"
+              onClick={() => setSelectedIndex(i)}
             >
               <div className="blog-card-image">
                 <img src={blogImages[i]} alt={item.title} loading="lazy" />
@@ -46,11 +50,20 @@ export default function Blog() {
                 </div>
                 <h3 className="blog-card-title">{item.title}</h3>
                 <p className="blog-card-excerpt">{item.excerpt}</p>
+                <span className="blog-card-read-more">{t('blog.readMore') || 'Read Article →'}</span>
               </div>
             </article>
           ))}
         </div>
       </div>
+
+      {selectedIndex !== null && Array.isArray(items) && (
+        <BlogModal
+          article={items[selectedIndex]}
+          image={blogImages[selectedIndex]}
+          onClose={() => setSelectedIndex(null)}
+        />
+      )}
     </section>
   );
 }

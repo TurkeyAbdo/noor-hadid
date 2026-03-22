@@ -97,6 +97,23 @@
   line-height: 1.6;
 }
 
+.blog-card-read-more {
+  font-size: 0.8rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  display: inline-block;
+  margin-top: 0.25rem;
+}
+
+.blog-card:hover .blog-card-read-more {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (max-width: 1024px) {
   .blog-grid {
     grid-template-columns: repeat(2, 1fr);

@@ -22,7 +22,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className={`navbar ${scrolled ? 'scrolled' : ''} ${isTransitioning ? 'transitioning' : ''}`}>
+    <nav className={`navbar ${scrolled || menuOpen ? 'scrolled' : ''} ${menuOpen ? 'menu-open' : ''} ${isTransitioning ? 'transitioning' : ''}`}>
       <div className="navbar-inner container">
         <button className="navbar-logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
           <span className="logo-n">N</span>
