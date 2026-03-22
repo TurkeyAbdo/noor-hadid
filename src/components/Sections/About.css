@@ -1,0 +1,117 @@
+.about {
+  background: var(--bg-section);
+}
+
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: center;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.about-inner.transitioning {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+[dir="rtl"] .about-inner {
+  direction: rtl;
+}
+
+/* Image */
+.about-image-col {
+  position: relative;
+}
+
+.about-image-frame {
+  position: relative;
+  aspect-ratio: 3/4;
+  max-width: 450px;
+}
+
+.about-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  z-index: 1;
+}
+
+.about-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.1) saturate(1.1) brightness(0.9);
+  transform: scale(1.15);
+  opacity: 0;
+  transition: transform 1.2s var(--ease-out-expo) 0.2s, opacity 0.8s 0.2s;
+}
+
+.about-image.visible {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.about-image-border {
+  position: absolute;
+  inset: -12px;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  opacity: 0;
+  transform: translate(20px, 20px);
+  transition: all 0.8s var(--ease-out-expo) 0.4s;
+  z-index: 0;
+}
+
+.about-image-border.visible {
+  opacity: 0.3;
+  transform: translate(12px, 12px);
+}
+
+/* Text */
+.about-text-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-paragraph {
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 1.25rem;
+}
+
+.about-signature {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.about-sig-name {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-style: italic;
+  color: var(--gold);
+}
+
+.about-sig-role {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 768px) {
+  .about-inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .about-image-frame {
+    max-width: 100%;
+    aspect-ratio: 4/3;
+  }
+}

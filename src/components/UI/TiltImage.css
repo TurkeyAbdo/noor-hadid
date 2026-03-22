@@ -1,0 +1,18 @@
+.tilt-image {
+  overflow: hidden;
+  border-radius: 8px;
+  transition: transform 0.5s var(--ease-out-expo);
+  will-change: transform;
+}
+
+.tilt-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.1) saturate(1.1) brightness(0.95);
+  transition: filter 0.3s;
+}
+
+.tilt-image:hover img {
+  filter: sepia(0.05) saturate(1.2) brightness(1);
+}

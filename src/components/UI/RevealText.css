@@ -1,0 +1,34 @@
+.reveal-text {
+  overflow: hidden;
+}
+
+.reveal-text-inner {
+  display: block;
+  transform: translateY(100%);
+  transition: transform 0.8s var(--ease-out-expo);
+}
+
+.reveal-text.visible .reveal-text-inner {
+  transform: translateY(0);
+}
+
+/* Word-by-word reveal */
+.reveal-words {
+  display: inline;
+}
+
+.reveal-word-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.reveal-word {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+.reveal-word.visible {
+  transform: translateY(0);
+}
